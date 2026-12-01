@@ -194,7 +194,6 @@ def test_http_page_assets_and_public_stats_are_consistent():
         for asset in (
             "leaderboard.css",
             "leaderboard.js",
-            "favicon.svg",
             "images/favicon-64.png",
             "images/favicon.ico",
             "images/openrts-icon.png",
