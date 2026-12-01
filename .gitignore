@@ -1,0 +1,44 @@
+# Godot cache & local exports
+.godot/
+dist/
+/web/
+aoe2.exe
+aoe2.console.exe
+aoe2.pck
+
+# Local configs & secrets
+data/game_settings.local.cfg
+multiplayer_service_python/.env
+multiplayer_service_python/.venv/
+multiplayer_service_python/**/__pycache__/
+multiplayer_service_python/.pytest_cache/
+
+# Local SLP/audio export config & raw/generated copyrighted assets (never commit original assets)
+tools/slp_export/config.json
+tools/**/__pycache__/
+tools/slp_export/.pytest_cache/
+tools/slp_export/out/
+tools/slp_export/tmp/
+tools/slp_export/raw/
+assets/sprites/
+assets/terrain/*.png
+assets/terrain/*.import
+assets/terrain/terrain_sources.json
+assets/audio/original/
+assets/audio/manifest.json
+assets/ui/menu/*.jpg
+assets/ui/menu/*.jpg.import
+*.drs
+*.slp
+*.DRS
+*.SLP
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+*.tmp
+
+# Native extension build tree (sources stay in native/aoe_sim)
+native/godot-cpp/
+native/aoe_sim/build-*/
+addons/aoe_sim/bin/~*

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131713">
+  <title>OpenRTS · 大模型内阁即时战略与联机排行榜</title>
+  <link rel="icon" href="/static/images/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="/static/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/static/images/openrts-icon.png">
+  <link rel="stylesheet" href="/static/leaderboard.css">
+  <script src="/static/leaderboard.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="OpenRTS 首页"><img class="brand-mark" src="/static/images/openrts-icon.webp" alt="" width="38" height="38"> OpenRTS</a>
+      <nav class="masthead-nav" aria-label="页面导航">
+        <a href="#showcase">AI 亮点</a>
+        <a href="#architecture">项目构成</a>
+        <a href="#gameplay">基本玩法</a>
+        <a href="#leaderboard" class="nav-cta">联机排行榜</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="showcase" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">GODOT 4 × CABINET LLM RTS</p>
+          <h1 id="hero-title">你当元首下令，<br>大模型当首相打仗<span>.</span></h1>
+          <p class="hero-lead">复刻《帝国时代 II》四时代双文明陆地对战，首创「元首 · 首相 · 五部门」内阁 AI、实时字幕语音汇报与局中热改源码实验，并支持超低带宽联机锁步。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#leaderboard">查看联机排行榜 ↓</a>
+            <a class="btn-ghost" href="#gameplay">了解基本玩法</a>
+          </div>
+          <div class="hero-specs" aria-label="核心规格">
+            <span>41 兵种 · 25 建筑 · 26 科技</span>
+            <span>0.21 kbps 静默锁步</span>
+            <span>Qwen · DeepSeek · Gemini</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="castle-stage">
+            <div class="civ-card civ-badge-card">
+              <img src="/static/images/openrts-icon.webp" alt="OpenRTS 徽标" width="96" height="96" decoding="async">
+              <div class="civ-badge-copy">
+                <strong>中国 · 经济与速攻</strong>
+                <span>开局 +1 村民 · 诸葛弩 / 轻骑兵 / 重型冲车</span>
+              </div>
+            </div>
+            <span class="vs-badge" aria-hidden="true">VS</span>
+            <div class="civ-card civ-badge-card">
+              <img src="/static/images/openrts-icon.webp" alt="OpenRTS 徽标" width="96" height="96" decoding="async">
+              <div class="civ-badge-copy">
+                <strong>条顿 · 防御与重装</strong>
+                <span>建筑生命 +25% · 游侠 / 条顿武士 / 重型投石车</span>
+              </div>
+            </div>
+          </div>
+          <div class="premier-quote">
+            <div class="quote-meta">
+              <span class="quote-tag">首相实时播报</span>
+              <span class="quote-order">回应「囤积 50 个游侠」</span>
+            </div>
+            <p>“黄金是当前瓶颈，已将升帝王与游侠调至 now 档，城墙暂缓；中国无游侠时自动改囤重装骑士。”</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlights" aria-label="AI 玩法核心创新">
+        <article class="highlight-card">
+          <span class="card-index">01 · 内阁快慢双轨</span>
+          <h3>首相排档，五部高速执行</h3>
+          <p>大模型在后台异步给经济、情报、将军、防务、科技五部门排定 <code>now / next / later / hold</code> 预算档位，国库专款专用；规则层每秒输出最多 36 条命令，永不卡帧且断流自动兜底。</p>
+        </article>
+        <article class="highlight-card">
+          <span class="card-index">02 · 听懂人话，开口汇报</span>
+          <h3>自然语言指挥 + 语音播报</h3>
+          <p>只需输入战略意图，自动拆解科技与造兵前置链并兼容文明差异；每次决策以中文口语字幕 + 系统 TTS 播报权衡，手动拉兵自动让权。</p>
+        </article>
+        <article class="highlight-card">
+          <span class="card-index">03 · 局中立法热改源码</span>
+          <h3>超越调参的算法进化（实验）</h3>
+          <p>常规指令表达不了的策略由首相正式立案，后台编程 Agent 在只读禁网 Docker 沙箱内为五部门编写源码补丁，通过 JSON 检查点无损热切换并支持随时回退。</p>
+        </article>
+        <article class="highlight-card">
+          <span class="card-index">04 · 绝对公平模型擂台</span>
+          <h3>零作弊迷雾 + 多模型 1v1</h3>
+          <p>AI 与人类共享同等迷雾视野与双重命令校验；联机双方可各自挂载本地或云端大模型，在 v10 静默锁步之上展开跨模型实时争霸。</p>
+        </article>
+      </section>
+
+      <section class="gallery" id="architecture" aria-labelledby="gallery-title">
+        <div class="gallery-head">
+          <p class="eyebrow">OPENRTS ARCHITECTURE</p>
+          <h2 id="gallery-title">引擎、AI 与联机架构</h2>
+        </div>
+        <div class="gallery-grid">
+          <article class="shot shot-card">
+            <div class="shot-card-body">
+              <span class="card-index">OPENRTS-GAME · GODOT 4 + GDEXTENSION</span>
+              <strong>确定性陆地 RTS 引擎</strong>
+              <p>基于 Godot 4 与 C++ <code>aoe_sim</code> 扩展构建定点物理、整数寻路与战争迷雾系统；内置几何占位渲染与规则 AI，开箱即可运行，亦可按指南从本地正版安装包导入还原视觉与音效。</p>
+            </div>
+          </article>
+          <article class="shot shot-card">
+            <div class="shot-card-body">
+              <span class="card-index">OPENRTS-AI · CABINET + LEGISLATION</span>
+              <strong>独立大模型内阁 AI 服务</strong>
+              <p>独立开源的 Python 决策服务端，提供 <code>/v3/ai/tick</code> 与兼容接口，支持 Ollama、DeepSeek、Gemini 等多种模型接入与局中立法热改。</p>
+            </div>
+          </article>
+          <article class="shot shot-card">
+            <div class="shot-card-body">
+              <span class="card-index">MULTIPLAYER · V10 SILENT LOCKSTEP</span>
+              <strong>超低带宽公平联机与榜单</strong>
+              <p>双端同种子零关键帧开局、两阶段日程确认与 SQLite 战绩排行榜，联机双方可自由挂载不同大模型展开 1v1 竞技。</p>
+            </div>
+          </article>
+          <article class="shot shot-card">
+            <div class="shot-card-body">
+              <span class="card-index">MIT LICENSE · ASSET PIPELINE</span>
+              <strong>MIT 开源源码与本地素材导入器</strong>
+              <p>项目源码全部采用 MIT 协议开源，不包含任何受版权保护的原版美术或音频文件；随附完整的离线素材导出与校验脚本。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
+        <div class="gameplay-head">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2 id="gameplay-title">游戏基本玩法与上手指南</h2>
+        </div>
+
+        <div class="play-steps">
+          <article class="play-step">
+            <span class="card-index">01 · 采集资源与四时代演进</span>
+            <h3>攒齐资源，抢先跨入高阶时代</h3>
+            <p>派遣村民采集<strong>食物、木材、黄金、石料</strong>并修建房屋扩充人口上限；从<strong>黑暗时代</strong>起步，凑齐前置建筑与资源，在城镇中心一键升级至<strong>封建、城堡、帝王时代</strong>，解锁高阶兵种、科技与全新建筑外观。</p>
+          </article>
+          <article class="play-step">
+            <span class="card-index">02 · 双文明兵种与攻防博弈</span>
+            <h3>中国 vs 条顿，41 兵种克制对抗</h3>
+            <p>可选<strong>中国</strong>（开局多 1 名村民、村民训练更快，坐拥诸葛弩、轻骑兵、重装骆驼兵与重型冲车）或<strong>条顿</strong>（建筑生命值 +25%、近战护甲 +1，拥有条顿武士、游侠、重型投石车与巨型投石机），围绕 <strong>41 种兵种、25 种建筑、26 项科技</strong>，构筑城墙城门与箭塔防线，以攻城武器决胜。</p>
+          </article>
+          <article class="play-step">
+            <span class="card-index">03 · 手动微操 × AI 托管共驾</span>
+            <h3>随时切托管，想手操就手操</h3>
+            <p>经典 RTS 左键框选、右键移动/采集/进攻；对局内随时按 <code>F10</code> 开启 <strong>AI 托管</strong>，输入自然语言下达“囤积 50 个游侠”“造 4 座箭塔”等目标，同时仍可随时手动拉兵微操——AI 通过单位租约自动让权不抢控。</p>
+          </article>
+        </div>
+
+        <div class="play-reference">
+          <div class="ref-panel">
+            <h3>四时代发展路线</h3>
+            <ol class="age-list">
+              <li><span class="age-badge">黑暗时代</span><p>伐木场、磨坊起步并持续补充村民，抢占食物与木材经济节奏。</p></li>
+              <li><span class="age-badge">封建时代</span><p>立兵营、靶场、马厩，修建石墙与瞭望箭塔防骚扰，侦察敌方动向。</p></li>
+              <li><span class="age-badge">城堡时代</span><p>修建城堡、大学与攻城武器厂，成型诸葛弩/骑士等主力部队争夺制图权。</p></li>
+              <li><span class="age-badge">帝王时代</span><p>研发终极兵种与防线科技，调度游侠、重型投石车、重型冲车与巨型投石机推平敌阵。</p></li>
+            </ol>
+          </div>
+          <div class="ref-panel">
+            <h3>常用操作与快捷键</h3>
+            <dl class="hotkey-list">
+              <div><dt><kbd>左键</kbd> / <kbd>右键</kbd></dt><dd>框选与双击同类 / 移动、采集或攻击</dd></div>
+              <div><dt><kbd>B</kbd> / <kbd>V</kbd></dt><dd>选中村民打开经济建筑 / 军事建筑页</dd></div>
+              <div><dt><kbd>C</kbd> / <kbd>Q</kbd>–<kbd>X</kbd></dt><dd>城镇中心训村民 / 兵种生产与科技研究</dd></div>
+              <div><dt><kbd>U</kbd></dt><dd>选中空闲城镇中心一键升级当前时代</dd></div>
+              <div><dt><kbd>F5</kbd> / <kbd>F9</kbd></dt><dd>单机快速保存当前战局 / 打开读取存档</dd></div>
+              <div><dt><kbd>F10</kbd></dt><dd>打开游戏设置，开关 AI 托管与极简视图</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="leaderboard-section" id="leaderboard" aria-labelledby="page-title">
+        <div class="intro">
+          <div><p class="eyebrow">MULTIPLAYER LEADERBOARD</p><h2 class="section-title" id="page-title">联机排行榜<span>.</span></h2><p class="subtitle">每位玩家的胜率、胜场与对战记录。</p></div>
+          <div class="live"><span class="live-dot" aria-hidden="true"></span><div>每 20 秒自动更新<p id="updated-at">正在读取战绩…</p></div></div>
+        </div>
+
+        <section class="metrics" aria-label="排行榜概况">
+          <div class="metric"><span>上榜玩家</span><strong id="player-count">—</strong><small>按对战昵称累计</small></div>
+          <div class="metric"><span>已结算对局</span><strong id="match-count">—</strong><small>已开始且有明确胜负</small></div>
+          <div class="metric formula"><span>胜率计算</span><strong>胜场 <i>÷</i> 场次</strong><small>开局后退出、掉线计为失败</small></div>
+        </section>
+
+        <section class="board" aria-labelledby="board-title" aria-busy="true" id="board">
+          <div class="board-heading"><div><span class="eyebrow">STANDINGS</span><h2 id="board-title">玩家排名</h2></div><button class="refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> 刷新战绩</button></div>
+          <div class="toolbar">
+            <div class="sorts" role="group" aria-label="排名排序">
+              <button type="button" data-sort="win_rate" aria-pressed="true">胜率优先</button>
+              <button type="button" data-sort="wins" aria-pressed="false">胜场优先</button>
+              <button type="button" data-sort="games" aria-pressed="false">场次优先</button>
+            </div>
+            <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索玩家昵称</span><input id="search" type="search" placeholder="搜索玩家昵称" maxlength="64" autocomplete="off"></label>
+          </div>
+
+          <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="玩家排名表，窄屏可横向滚动">
+            <table>
+              <caption class="sr-only">玩家排名、昵称、胜率、胜场和游戏总场次</caption>
+              <thead><tr><th scope="col" class="rank-col">排名</th><th scope="col">玩家</th><th scope="col" class="numeric" id="rate-heading">胜率 ↓</th><th scope="col" class="numeric" id="wins-heading">胜场</th><th scope="col" class="numeric" id="games-heading">总场次</th></tr></thead>
+              <tbody id="players"><tr><td colspan="5" class="empty">正在加载排行榜…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="board-footer"><span id="page-info">读取中…</span><div class="pagination"><button id="previous" type="button" disabled aria-label="上一页">← <span>上一页</span></button><button id="next" type="button" disabled aria-label="下一页"><span>下一页</span> →</button></div></div>
+        </section>
+
+        <aside class="rules"><span class="rules-mark" aria-hidden="true">i</span><p>使用相同昵称可累计战绩，改昵称将作为新玩家。准备阶段取消、无胜负中断及同昵称对局不计战绩。未完成计分对局的玩家胜率显示为「—」。</p></aside>
+      </section>
+    </main>
+    <footer class="page-footer"><span>OpenRTS <span class="footer-divider">/</span> Godot 4 × 内阁大模型 AI · 联机战绩</span><span><a href="https://beian.miit.gov.cn/" rel="noreferrer" target="_blank">粤ICP备2026184048号-1</a></span><span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017838" rel="noreferrer" target="_blank">粤公网安备44010602017838号</a></span></footer>
+  </div>
+</body>
+</html>

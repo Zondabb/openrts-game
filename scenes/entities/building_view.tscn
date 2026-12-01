@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/building_agent.gd" id="1_building"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_body"]
+size = Vector2(24, 20)
+
+[node name="BuildingAgent" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_building")
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(28, 0, 19.8, 7.7, 0, 14, -19.8, 7.7, -28, 0, -19.8, -7.7, 0, -14, 19.8, -7.7)
+
+[node name="Body" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.18, 0.42, 0.95, 1)
+texture = SubResource("PlaceholderTexture2D_body")
+
+[node name="Billboard" type="Sprite2D" parent="."]
+texture_filter = 0

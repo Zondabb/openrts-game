@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/unit_agent.gd" id="1_unit"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_body"]
+size = Vector2(16, 24)
+
+[node name="UnitAgent" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_unit")
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(16, 0, 11.3, 4.4, 0, 8, -11.3, 4.4, -16, 0, -11.3, -4.4, 0, -8, 11.3, -4.4)
+
+[node name="Body" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.18, 0.42, 0.95, 1)
+texture = SubResource("PlaceholderTexture2D_body")
+
+[node name="Billboard" type="AnimatedSprite2D" parent="."]
+texture_filter = 0
+
+[node name="WorldHpBar" type="Node2D" parent="."]
+visible = false
+z_index = 8
+
+[node name="Bg" type="ColorRect" parent="WorldHpBar"]
+offset_right = 28.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.08, 0.85)
+
+[node name="Fill" type="ColorRect" parent="WorldHpBar"]
+offset_right = 28.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.15, 0.85, 0.2, 1)
