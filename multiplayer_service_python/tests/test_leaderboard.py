@@ -187,6 +187,8 @@ def test_http_page_assets_and_public_stats_are_consistent():
     with TestClient(app) as client:
         page = client.get("/")
         assert page.status_code == 200 and "联机排行榜" in page.text and "游戏基本玩法与上手指南" in page.text
+        assert "https://github.com/Zondabb/openrts-game" in page.text
+        assert "https://github.com/Zondabb/openrts-ai" in page.text
         assert 'style="' not in page.text and "<style" not in page.text
         assert "frame-ancestors 'none'" in page.headers["content-security-policy"]
         assert client.get("/leaderboard").status_code == 200

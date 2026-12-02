@@ -144,7 +144,48 @@ a {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
-  margin-bottom:22px
+  margin-bottom:14px
+}
+.gh-icon {
+  flex-shrink:0;
+  display:block
+}
+.hero-repos {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:16px
+}
+.repo-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:6px;
+  border:1px solid #45523d;
+  background:rgba(21,26,21,.82);
+  color:#dce3d4;
+  font-size:12px;
+  font-weight:550;
+  transition:border-color .15s,color .15s,background .15s
+}
+.repo-pill small {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:400
+}
+.repo-pill .repo-arrow {
+  color:var(--muted);
+  font-size:11px;
+  transition:color .15s
+}
+.repo-pill:hover {
+  border-color:var(--gold);
+  background:#232a20;
+  color:var(--gold)
+}
+.repo-pill:hover .repo-arrow {
+  color:var(--gold)
 }
 .btn-primary,.btn-ghost {
   display:inline-flex;
@@ -341,13 +382,29 @@ a {
   color:var(--muted)
 }
 .shot-card {
+  display:flex;
   background:linear-gradient(145deg,#1f261e,#171c17)
 }
 .shot-card-body {
+  flex:1;
   padding:20px 22px 22px;
   display:flex;
   flex-direction:column;
   gap:8px
+}
+.repo-link {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:auto;
+  padding-top:6px;
+  font-family:Consolas,monospace;
+  font-size:12px;
+  color:var(--gold);
+  width:fit-content
+}
+.repo-link:hover {
+  text-decoration:underline
 }
 .shot-card-body strong {
   font-size:15px;
@@ -918,12 +975,19 @@ tbody tr:hover {
 .page-footer {
   border-top:1px solid var(--line);
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
   gap:20px;
   padding:24px 0 32px;
   color:#6f7b66;
   font-size:10px;
   letter-spacing:.4px
+}
+.footer-repos a {
+  color:#9ea996
+}
+.footer-repos a:hover {
+  color:var(--gold)
 }
 .footer-divider {
   margin:0 9px;
